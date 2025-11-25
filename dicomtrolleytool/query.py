@@ -54,9 +54,9 @@ def collect_query_results(
     results: List[QueryResult] = []
     for query in queries:
         try:
-            results.append(
-                QueryStudyResult(content=trolley.find_study(query), query=query)
-            )
+            for result in trolley.find_studies(query):
+                results.append(QueryStudyResult(content=result, query=query))
+
         except DICOMTrolleyError as e:
             logger.warning(e)
             results.append(QueryErrorResult(content=e, query=query))
