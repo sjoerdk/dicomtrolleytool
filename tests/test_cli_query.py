@@ -19,6 +19,9 @@ def context_runner_with_image(context_runner, an_image_level_study):
     context_runner.mock_context.trolley.find_study = Mock(
         return_value=an_image_level_study[0]
     )
+    context_runner.mock_context.trolley.find_studies = Mock(
+        return_value=an_image_level_study
+    )
     return context_runner
 
 

@@ -28,6 +28,9 @@ def a_trolley_with_errors(an_image_level_study):
     a_trolley.find_study = Mock(
         side_effect=cycle([an_image_level_study[0], DICOMTrolleyError("BAD!")])
     )
+    a_trolley.find_studies = Mock(
+        side_effect=cycle([an_image_level_study, DICOMTrolleyError("BAD!")])
+    )
     return a_trolley
 
 
