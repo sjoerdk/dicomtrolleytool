@@ -8,8 +8,8 @@ from dicomtrolley.trolley import Trolley
 from dicomtrolleytool.logs import get_module_logger, install_colouredlogs
 from dicomtrolleytool.persistence import (
     DEFAULT_SETTINGS_PATH,
-    SettingsFile,
     KeyRingStorage,
+    SettingsFile,
     TrolleyToolSettings,
 )
 

@@ -379,6 +379,12 @@ wheels = [
 ]
 
 [[package]]
+name = "dbus-python"
+version = "1.5.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f3/cc/23f24bc7cbfec3a0ab508b7e11bc98837d77a91445d5f666a8545353a147/dbus_python-1.5.1.tar.gz", hash = "sha256:57423cf87d09b7d084f420b55b737fe654c33339b06df77945620d97795c6ac4", size = 205464, upload-time = "2026-10-23T13:47:13.997Z" }
+
+[[package]]
 name = "dicomtrolley"
 version = "4.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -407,7 +413,9 @@ dependencies = [
     { name = "keyring" },
     { name = "pre-commit" },
     { name = "pydantic" },
+    { name = "pydicom" },
     { name = "pyyaml" },
+    { name = "requests" },
     { name = "tabulate" },
 ]
 
@@ -416,6 +424,9 @@ dev = [
     { name = "factory-boy" },
     { name = "pytest" },
     { name = "pytest-cov" },
+]
+linux = [
+    { name = "dbus-python" },
 ]
 
 [package.metadata]
@@ -426,7 +437,9 @@ requires-dist = [
     { name = "keyring", specifier = ">=25.7.0" },
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "pydantic", specifier = ">=2.14.4" },
+    { name = "pydicom", specifier = ">=3.0.2" },
     { name = "pyyaml", specifier = ">=6.0.4" },
+    { name = "requests", specifier = ">=2.34.2" },
     { name = "tabulate", specifier = ">=0.10.0" },
 ]
 
@@ -436,6 +449,7 @@ dev = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
 ]
+linux = [{ name = "dbus-python", specifier = ">=1.5.1" }]
 
 [[package]]
 name = "distlib"

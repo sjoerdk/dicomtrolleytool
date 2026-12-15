@@ -1,4 +1,5 @@
 import pytest as pytest
+
 from dicomtrolleytool.channels import MintChannel
 from dicomtrolleytool.persistence import MemoryStorage
 

@@ -5,7 +5,6 @@ from typing import Dict, Iterable, List, Optional
 
 from dicomtrolley.core import Study
 from dicomtrolley.exceptions import DICOMTrolleyError
-
 from pydicom import Dataset
 from tabulate import tabulate
 

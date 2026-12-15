@@ -1,8 +1,6 @@
 """Entrypoint for trolley CLI command. All subcommands are connected here."""
 import click
 
-from dicomtrolleytool.cli.download import download
-from dicomtrolleytool.cli.channel import channel
 from dicomtrolleytool.cli.base import (
     configure_logging,
     edit,
@@ -10,6 +8,8 @@ from dicomtrolleytool.cli.base import (
     settings,
     status,
 )
+from dicomtrolleytool.cli.channel import channel
+from dicomtrolleytool.cli.download import download
 from dicomtrolleytool.cli.query import query
 
 

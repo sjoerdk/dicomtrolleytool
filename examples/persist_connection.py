@@ -43,7 +43,6 @@ storage.save_channel(
 storage.save_channel(
     key="DICOM_WEB",
     channel=DICOMWebChannel(
-        key="DICOM_WEB",
         description="A connection to host using DICOM-web",
         dicom_web_url="https://host/dicomweb",
         password=SecretStr("secret"),

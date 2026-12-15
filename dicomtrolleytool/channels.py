@@ -2,15 +2,15 @@
 from typing import Any, Dict, List
 
 import requests
+from dicomtrolley.auth import create_session
 from dicomtrolley.core import Downloader, Searcher
+from dicomtrolley.dicom_qr import DICOMQR
+from dicomtrolley.mint import Mint
 from dicomtrolley.qido_rs import QidoRS
+from dicomtrolley.rad69 import Rad69
 from dicomtrolley.wado_rs import WadoRS
 from pydantic.main import BaseModel
 from pydantic.types import SecretStr
-from dicomtrolley.auth import create_session
-from dicomtrolley.dicom_qr import DICOMQR
-from dicomtrolley.mint import Mint
-from dicomtrolley.rad69 import Rad69
 from requests.auth import HTTPBasicAuth
 
 from dicomtrolleytool.exceptions import TrolleyToolError
@@ -25,7 +25,6 @@ class Channel(BaseModel):
     Can be persisted to disk
     """
 
-    key: str  # for storage and retrieval
     description: str = ""  # single-line human-readable description
 
     @classmethod

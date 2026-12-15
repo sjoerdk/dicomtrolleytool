@@ -1,5 +1,5 @@
-from dicomtrolleytool.cli.entrypoint import main
 from dicomtrolleytool.cli.base import status
+from dicomtrolleytool.cli.entrypoint import main
 
 
 def test_cli_base(context_runner):

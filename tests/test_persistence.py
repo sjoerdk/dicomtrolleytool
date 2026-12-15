@@ -1,10 +1,10 @@
 import pytest
 
 from dicomtrolleytool.persistence import (
-    SettingsFile,
     KeyRingStorage,
     MemoryStorage,
     PersistenceError,
+    SettingsFile,
     SettingsFromFile,
 )
 
