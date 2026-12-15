@@ -61,8 +61,11 @@ class SettingsFile:
 
     def load_settings(self) -> SettingsFromFile:
         self.assert_settings()
-        settings = TrolleyToolSettings.parse_file(self.path)
-        return SettingsFromFile(**settings.dict(), path=self.path)
+        with open(self.path) as f:
+            settings = TrolleyToolSettings.model_validate_json(f.read())
+        return SettingsFromFile.model_validate(
+            settings.model_dump() | {"path": self.path}
+        )
 
     def assert_settings(self):
         if not self.path.exists():
@@ -78,9 +81,7 @@ class SettingsFile:
 
     @staticmethod
     def get_default_settings():
-        return TrolleyToolSettings(
-            searcher_name="VNA_MINT", downloader_name="VNA_RAD69"
-        )
+        return TrolleyToolSettings(searcher_name="DEFAULT", downloader_name="DEFAULT")
 
 
 class Storage:
