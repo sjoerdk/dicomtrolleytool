@@ -8,7 +8,6 @@ license = "Apache-2.0"
 dependencies = [
     "click>=8.5.1",
     "coloredlogs>=15.0.1",
-    "dbus-python>=1.5.1",
     "dicomtrolley>=4.1.0",
     "keyring>=25.7.0",
     "pydantic>=2.14.4",
