@@ -23,7 +23,7 @@ class DICOMTagNameListParamType(ParamType):
 
         if type(value) is not str:
             self.fail(
-                f"Expected string input but found {type(value)} " f"value:'{value}'"
+                f"Expected string input but found {type(value)} " f"value: '{value}'"
             )
 
         keywords = value.split(",")
