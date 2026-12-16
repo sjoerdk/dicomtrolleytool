@@ -233,7 +233,7 @@ def query_results_to_table(  # noqa: C901  - I feel its acceptably complex for n
 
     if output_field_filter:
         logger.debug(
-            f"Output field filter was given, filtering by " f"{output_field_filter}"
+            f"Output field filter was given, filtering by {output_field_filter}"
         )
         filtered = {x: y for x, y in table.items() if x in output_field_filter}
         return filtered

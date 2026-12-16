@@ -139,7 +139,7 @@ class DICOMWebChannel(SearcherChannel):
         return QidoRS(session=session, url=self.dicom_web_url)
 
 
-CHANNEL_CLASSES: Dict[str, Any] = {
+channel_classes: Dict[str, Any] = {
     "rad69": Rad69Channel,
     "mint": MintChannel,
     "dicomqr": DICOMQRChannel,
@@ -150,8 +150,8 @@ CHANNEL_CLASSES: Dict[str, Any] = {
 class ChannelFactory:
     """Maps channel classes to string names"""
 
-    classes = CHANNEL_CLASSES
-    class_keys = {cls: key for key, cls in CHANNEL_CLASSES.items()}
+    classes = channel_classes
+    class_keys = {cls: key for key, cls in channel_classes.items()}
 
     @classmethod
     def get_class_key(cls, channel):

@@ -1,5 +1,5 @@
 """For executing queries from command line"""
-from typing import List, Set
+from typing import List
 
 import click
 from click import Choice
@@ -18,35 +18,41 @@ def query():
 
 
 # Ask for these fields if not specified
-DEFAULT_INCLUDE_FIELDS_STUDY = {
-    "StudyInstanceUID",
-    "AccessionNumber",
-    "PatientID",
-    "PatientBirthDate",
-    "StudyDate",
-    "ModalitiesInStudy",
-    "NumberOfStudyRelatedInstances",
-}
+DEFAULT_INCLUDE_FIELDS_STUDY = frozenset(
+    {
+        "StudyInstanceUID",
+        "AccessionNumber",
+        "PatientID",
+        "PatientBirthDate",
+        "StudyDate",
+        "ModalitiesInStudy",
+        "NumberOfStudyRelatedInstances",
+    }
+)
 
 
-DEFAULT_INCLUDE_FIELDS_SERIES = {
-    "SeriesInstanceUID",
-    "SeriesDate",
-    "SeriesDescription",
-    "Modality",
-    "ProtocolName",
-}
+DEFAULT_INCLUDE_FIELDS_SERIES = frozenset(
+    {
+        "SeriesInstanceUID",
+        "SeriesDate",
+        "SeriesDescription",
+        "Modality",
+        "ProtocolName",
+    }
+)
 
-DEFAULT_INCLUDE_FIELDS_INSTANCE = {
-    "SOPClassUID",
-    "Rows",
-    "Columns",
-    "StationName",
-    "SoftwareVersions",
-}
+DEFAULT_INCLUDE_FIELDS_INSTANCE = frozenset(
+    {
+        "SOPClassUID",
+        "Rows",
+        "Columns",
+        "StationName",
+        "SoftwareVersions",
+    }
+)
 
 
-def get_default_include_fields(query_level) -> Set[str]:
+def get_default_include_fields(query_level) -> frozenset[str]:
     """DICOM fields to include for different levels of queries"""
     if query_level == QueryLevels.STUDY:
         return DEFAULT_INCLUDE_FIELDS_STUDY

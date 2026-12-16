@@ -22,19 +22,17 @@ class DICOMTagNameListParamType(ParamType):
             return []  # [] is default value if parameter not given
 
         if type(value) is not str:
-            self.fail(
-                f"Expected string input but found {type(value)} " f"value: '{value}'"
-            )
+            self.fail(f"Expected string input but found {type(value)} value: '{value}'")
 
         keywords = value.split(",")
         for keyword in keywords:
             if keyword == "":
                 raise ValueError(
-                    "Empty DICOM keyword in list. Do you have a " "trailing comma?"
+                    "Empty DICOM keyword in list. Do you have a trailing comma?"
                 )
             if not tag_for_keyword(keyword):
                 raise ValueError(
-                    f"{keyword} is not a valid DICOM tag name. " f"Format: CamelCase"
+                    f"{keyword} is not a valid DICOM tag name. Format: CamelCase"
                 )
 
         return keywords

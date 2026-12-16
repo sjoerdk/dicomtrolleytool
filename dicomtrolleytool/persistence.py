@@ -132,7 +132,7 @@ class KeyRingStorage(Storage):
         value = keyring.get_password(self.service_name, key)
         if value is None:
             raise PersistenceError(
-                f"Could not find key '{key}' for service " f"'{self.service_name}"
+                f"Could not find key '{key}' for service '{self.service_name}'"
             )
         return value
 
