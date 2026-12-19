@@ -1,6 +1,6 @@
 [project]
 name = "dicomtrolleytool"
-version = "0.6.1"
+version = "1.0.0"
 description = "Command line tool for dicom query and download"
 readme = "README.md"
 requires-python = ">=3.13"

@@ -1,4 +1,9 @@
 # History
+## v1.0.0 (2026-12-19)
+* Drops Poetry, moves to UV for package management
+* Minimum Python is now 3.13. Drops all versions below
+* Fixes test bug where settings where not properly isolated
+
 ## v0.6.1 (2025-05-22)
 * Updates readme, deployment
 
