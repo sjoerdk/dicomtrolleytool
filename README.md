@@ -20,13 +20,6 @@ scripts. This is annoying for three reasons:
 
 dicomtrolleytool solves these three issues.
 
-## Development - Alpha
-Nov 2023: This is a personal tool. I try to keep it clean and tested enough to continue developing, but expect 
-NotImplementedError, incomplete coverage, incomplete docs, missing parameters. If this tool 
-containue to work for me I might make an effort and clean up.
-
-
-
 ## Installation
 ```
 pip install dicomtrolleytool
