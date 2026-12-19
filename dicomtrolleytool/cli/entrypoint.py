@@ -22,7 +22,8 @@ def main(ctx, verbose):
     Use the commands below with -h for more info
     """
     configure_logging(verbose)
-    ctx.obj = get_context()
+    if ctx.obj is None:  # context can be injected, for example in tests
+        ctx.obj = get_context()
 
 
 settings.add_command(edit)

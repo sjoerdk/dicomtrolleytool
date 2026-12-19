@@ -1,17 +1,51 @@
 from typing import List
 from unittest.mock import Mock
 
+import keyring
 import pytest
 from click.testing import CliRunner
 from dicomtrolley.core import Query
 from dicomtrolley.dicom_qr import DICOMQR
 from dicomtrolley.trolley import Trolley
+from keyring.backend import KeyringBackend
 from pydicom import Dataset
 from pydicom.tag import Tag
 
 from dicomtrolleytool.cli.base import TrolleyToolContext
 from dicomtrolleytool.persistence import TrolleyToolSettings
 from dicomtrolleytool.query import QueryStudyResult
+
+
+class InMemoryKeyring(KeyringBackend):
+    """Keyring backend that keeps passwords in a dict. For testing only."""
+
+    priority = 1
+
+    def __init__(self):
+        super().__init__()
+        self.passwords = {}
+
+    def get_password(self, service, username):
+        return self.passwords.get((service, username))
+
+    def set_password(self, service, username, password):
+        self.passwords[(service, username)] = password
+
+    def delete_password(self, service, username):
+        self.passwords.pop((service, username), None)
+
+
+@pytest.fixture(autouse=True)
+def in_memory_keyring():
+    """Use an empty in-memory keyring in every test.
+
+    The user's real keyring is never read or written, and tests do not depend
+    on whether the system running them has a keyring backend.
+    """
+    original_backend = keyring.get_keyring()
+    keyring.set_keyring(InMemoryKeyring())
+    yield keyring.get_keyring()
+    keyring.set_keyring(original_backend)
 
 
 @pytest.fixture
