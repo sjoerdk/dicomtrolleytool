@@ -76,4 +76,5 @@ def settings():
 
 @click.command(short_help="Edit settings")
 def edit():
+    SettingsFile(path=DEFAULT_SETTINGS_PATH).assert_settings()
     click.launch(str(DEFAULT_SETTINGS_PATH))

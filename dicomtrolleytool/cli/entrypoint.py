@@ -22,7 +22,8 @@ def main(ctx, verbose):
     Use the commands below with -h for more info
     """
     configure_logging(verbose)
-    if ctx.obj is None:  # context can be injected, for example in tests
+    # Editing settings must work even when the configured channels cannot load.
+    if ctx.obj is None and ctx.invoked_subcommand != settings.name:
         ctx.obj = get_context()
 
 
